@@ -23,7 +23,7 @@ npm run dev      # http://localhost:8080/soft-hour-photography/
 npm run build    # production build in dist/
 ```
 
-Every push to `main` builds and publishes the site to GitHub Pages through `.github/workflows/deploy.yml`.
+Every push to `main` builds and publishes the site to GitHub Pages through `.github/workflows/deploy.yml`. The same code also deploys to Netlify at the site root; `vite.config.ts` picks the base path from the `NETLIFY` environment variable.
 
 ## Note
 
