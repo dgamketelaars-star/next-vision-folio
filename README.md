@@ -29,7 +29,7 @@ For a photographer the work is the pitch. The site had to step back and let the 
 ## Quality
 
 - **Accessible:** skip link, semantic landmarks, one `h1` per page, visible keyboard focus, AA colour contrast, 44 px touch targets, labelled form fields and support for `prefers-reduced-motion`.
-- **Tested:** key flows are checked in a real browser with Playwright on desktop and mobile widths, including keyboard use and horizontal overflow.
+- **Tested:** 15 end-to-end checks in [`e2e/`](e2e/) run the production build in a real browser with Playwright, on desktop and phone widths. They cover the portfolio lightbox (arrow keys, Esc, focus return), enquiry form validation and reset, the phone menu and reduced motion, along with keyboard focus, touch target size, horizontal overflow and console errors.
 - **Responsive:** designed mobile-first and checked from 390 px phones to 1440 px desktops.
 
 ## Stack
@@ -42,6 +42,15 @@ React 18 · TypeScript · Vite · Tailwind CSS · Radix Dialog · lucide icons
 npm install
 npm run dev      # http://localhost:8080/soft-hour-photography/
 npm run build    # production build in dist/
+```
+
+To run the end-to-end tests:
+
+```bash
+npx playwright install chromium   # once
+npm run build
+npm run test:e2e                  # starts a preview server and runs the checks
+npm run test:e2e -- <url>         # or test a deployed copy, e.g. the live demo
 ```
 
 Every push to `main` builds and publishes the site to GitHub Pages through `.github/workflows/deploy.yml`.
